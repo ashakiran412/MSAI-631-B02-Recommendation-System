@@ -1,0 +1,11 @@
+job_id,job_title,company,location,experience_level,employment_type,skills,description,remote_allowed
+101,Senior Python Developer,TechNova,San Francisco,Senior,Full-time,"Python, Django, AWS, PostgreSQL, Docker",Leading backend development for cloud-native applications.,true
+102,Data Scientist,DataDriven,New York,Mid,Full-time,"Python, Machine Learning, Pandas, Scikit-learn, SQL",Analyzing large datasets to derive actionable business insights.,true
+103,Frontend Engineer,CreativeWeb,Austin,Junior,Full-time,"JavaScript, React, CSS, HTML, Git",Building responsive and interactive user interfaces.,false
+104,DevOps Engineer,CloudSystems,Seattle,Mid,Contract,"AWS, Kubernetes, Terraform, CI/CD, Python",Automating deployment pipelines and managing cloud infrastructure.,true
+105,Machine Learning Engineer,AI Solutions,Boston,Senior,Full-time,"Python, PyTorch, TensorFlow, MLOps, Docker",Designing and deploying scalable machine learning models.,true
+106,Backend Engineer,FinTech Corp,Chicago,Mid,Full-time,"Java, Spring Boot, SQL, Microservices, Kafka",Developing robust backend services for financial transactions.,false
+107,Full Stack Developer,StartupHub,Remote,Mid,Full-time,"JavaScript, Node.js, React, MongoDB, AWS",Working on end-to-end web application development.,true
+108,Data Analyst,MarketInsights,Los Angeles,Junior,Full-time,"SQL, Excel, Tableau, Python, Statistics",Creating dashboards and reports to track market trends.,false
+109,Cloud Architect,Enterprise IT,Denver,Senior,Full-time,"Azure, Cloud Security, Networking, Python, Terraform",Designing secure and scalable cloud architecture.,true
+110,Software Engineer Intern,BigTech,Seattle,Intern,Internship,"Python, Java, C++, Algorithms, Data Structures",Learning and contributing to core software products.,false
