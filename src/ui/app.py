@@ -6,8 +6,8 @@ import pandas as pd
 # Add project root to python path to allow imports
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-from src.config import PROJECT_ROOT
 from src.data_loading.jobs_loader import load_jobs, add_parsed_skills_column
+from src.recommender.similarity_model import recommend_jobs_for_candidate
 
 def main():
     st.title("FairMatch Skill-Gap Job Recommender")
@@ -33,8 +33,32 @@ def main():
     skills = st.sidebar.text_area("Enter your skills (comma-separated)")
     
     if st.sidebar.button("Find Jobs"):
-        st.write(f"Searching for jobs matching: {skills}")
-        st.info("Recommendation engine not yet implemented.")
+        if not skills.strip():
+            st.warning("Please enter at least one skill.")
+        else:
+            recommendations = recommend_jobs_for_candidate(jobs_df, skills, top_n=5)
+            
+            if not recommendations:
+                st.warning("No suitable jobs found for the given skills.")
+            else:
+                st.subheader("Recommended Jobs")
+                for job in recommendations:
+                    with st.container():
+                        st.markdown(f"### {job.job_title}")
+                        st.markdown(f"**{job.company}** | {job.location} | {job.experience_level}")
+                        st.markdown(f"**Match Score:** {job.match_score * 100:.1f}%")
+                        
+                        with st.expander("Skill Match Details"):
+                            if job.overlap_skills:
+                                st.success(f"**You match these skills:** {', '.join(job.overlap_skills)}")
+                            else:
+                                st.info("No direct skill overlaps.")
+                                
+                            if job.missing_skills:
+                                st.warning(f"**To strengthen your fit, consider learning:** {', '.join(job.missing_skills)}")
+                            else:
+                                st.success("You match all listed skills!")
+                        st.divider()
 
 if __name__ == "__main__":
     main()
