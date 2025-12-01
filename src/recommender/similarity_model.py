@@ -56,9 +56,12 @@ def recommend_jobs_for_candidate(
     jobs_df: pd.DataFrame,
     candidate_skills_raw: str,
     top_n: int = 5,
+    allowed_locations: List[str] | None = None,
+    allowed_experience_levels: List[str] | None = None,
+    min_match_score: float = 0.0,
 ) -> List[JobMatch]:
     """
-    Recommends jobs based on skill match.
+    Recommends jobs based on skill match and optional filters.
     """
     candidate_skills = parse_candidate_skills(candidate_skills_raw)
     
@@ -75,6 +78,16 @@ def recommend_jobs_for_candidate(
         return []
 
     for _, row in jobs_df.iterrows():
+        # 1. Filter by Location
+        job_location = str(row.get('location', ''))
+        if allowed_locations and job_location not in allowed_locations:
+            continue
+
+        # 2. Filter by Experience Level
+        job_experience = str(row.get('experience_level', ''))
+        if allowed_experience_levels and job_experience not in allowed_experience_levels:
+            continue
+
         # Handle potential missing or malformed data safely
         job_skills = row.get('skills_list', [])
         if not isinstance(job_skills, list):
@@ -82,13 +95,17 @@ def recommend_jobs_for_candidate(
             
         score, overlap, missing = compute_match_score(candidate_skills, job_skills)
         
+        # 3. Filter by Minimum Match Score
+        if score < min_match_score:
+            continue
+
         if score > 0:
             matches.append(JobMatch(
                 job_id=str(row.get('job_id', '')), # Ensure string
                 job_title=str(row.get('job_title', 'Unknown Title')),
                 company=str(row.get('company', 'Unknown Company')),
-                location=str(row.get('location', 'Unknown Location')),
-                experience_level=str(row.get('experience_level', 'Not Specified')),
+                location=job_location,
+                experience_level=job_experience,
                 match_score=score,
                 overlap_skills=overlap,
                 missing_skills=missing
